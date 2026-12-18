@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1769aa">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="mise.">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+<title>mise. — Meal planner</title>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div><div class="brand">mise<span>.</span></div><div class="eyebrow" id="date-label">YOUR WEEK, SIMPLIFIED</div></div>
+    <button class="icon-btn" id="settings-btn" aria-label="Settings">⚙</button>
+  </header>
+  <main id="view" aria-live="polite"></main>
+  <nav class="tabbar" aria-label="Main navigation">
+    <button class="tab active" data-tab="plan"><span>▦</span><small>Plan</small></button>
+    <button class="tab" data-tab="today"><span>◷</span><small>Today</small></button>
+    <button class="tab" data-tab="shop"><span>🛒</span><small>Shop</small></button>
+    <button class="tab" data-tab="pantry"><span>▤</span><small>Pantry</small></button>
+    <button class="tab" data-tab="stats"><span>◔</span><small>Stats</small></button>
+  </nav>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
