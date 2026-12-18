@@ -33,6 +33,7 @@ function makePlan(){
   state.optimizerPantryUsage=result.pantryUsage;
   state.weekStart=weekStart; save(); return true;
 }
+if(!state.pantryImported){state.pantry=JSON.parse(JSON.stringify(window.MISE_STARTER_PANTRY||[]));state.pantryImported=true;save();}
 if(!state.plan?.length)makePlan();
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -59,6 +60,7 @@ function setLog(d,k,v){state.logs[d]=logFor(d);state.logs[d][k]=v;save();render(
 function checkGrocery(i,v){state.groceries[i].done=v;save();render()}
 function removeGrocery(i){state.groceries.splice(i,1);save();render()}
 function setPantry(i,v){state.pantry[i].level=v;save();render()}
+function setPantryStore(i,v){state.pantry[i].preferredStore=v||null;state.pantry[i].storeConfirmed=!!v;save();render();toast(v?"Preferred store saved":"Store preference cleared")}
 function addPantry(){modal(`<h2>Add pantry item</h2><div class="field"><label>ITEM NAME</label><input id="pname" class="input" placeholder="e.g. Black beans"></div><div class="formgrid"><div class="field"><label>QUANTITY</label><input id="pqty" class="input" placeholder="e.g. 2 cans"></div><div class="field"><label>LOCATION</label><select id="pcat" class="input"><option>Fridge</option><option>Freezer</option><option>Pantry</option><option>Spices</option></select></div></div><button class="btn" onclick="savePantry()">Add item</button>`)}
 function savePantry(){let n=$("#pname").value.trim();if(!n)return toast("Enter an item name");state.pantry.push({name:n,qty:$("#pqty").value||"Not specified",category:$("#pcat").value,level:"Have"});save();closeModal();render()}
 function addSpend(){let v=Number($("#spend-input").value);if(!v||v<0)return toast("Enter a valid amount");state.actualSpend+=v;state.receipts.push({date:new Date().toISOString(),amount:v});save();render();toast("Receipt saved")}
