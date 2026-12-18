@@ -20,7 +20,7 @@ function makePlan(){
   const history=state.recipeHistory||[];
   const result=window.MiseOptimizer.optimizeWeek({
     recipes, pantry:state.pantry, history,
-    options:{ingredientExclusions:["peanut butter","lentil"],targetProteinPerServing:35,maxFatPerServing:20,preferredMaxMinutes:40,expiryWindowDays:14,randomizeWithinScore:2}
+    options:{ingredientExclusions:["meat","egg","tofu","mushroom","spinach","cauliflower","lentil","peanut butter"],targetProteinPerServing:35,maxFatPerServing:20,preferredMaxMinutes:40,expiryWindowDays:14,randomizeWithinScore:2}
   });
   if(!result.ok){
     state.optimizerMessage="Only "+result.available+" eligible recipes are available; "+result.missing+" more are needed to build a full week without breaking the 6-week repeat rule.";
