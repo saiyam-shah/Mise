@@ -799,5 +799,15 @@ window.MISE_STARTER_PANTRY = [
     "preferredStore": null,
     "storeConfirmed": false,
     "source": "initial-user-inventory"
+  },
+  {
+    "id": "pantry-81",
+    "name": "Brami pasta",
+    "qty": "1 full box",
+    "category": "Pantry",
+    "level": "Have",
+    "preferredStore": null,
+    "storeConfirmed": false,
+    "source": "user-added-inventory"
   }
 ];
