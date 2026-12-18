@@ -806,8 +806,18 @@ window.MISE_STARTER_PANTRY = [
     "qty": "1 full box",
     "category": "Pantry",
     "level": "Have",
-    "preferredStore": null,
-    "storeConfirmed": false,
+    "preferredStore": "Walmart",
+    "storeConfirmed": true,
     "source": "user-added-inventory"
+  },
+  {
+    "id": "pantry-82",
+    "name": "Bread",
+    "qty": "0 (not in stock)",
+    "category": "Pantry",
+    "level": "Out",
+    "preferredStore": "Trader Joe's",
+    "storeConfirmed": true,
+    "source": "user-confirmed-shopping-preference"
   }
 ];
