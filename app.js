@@ -24,7 +24,7 @@ function makePlan(){
   state.weekStart=weekStart; save(); return true;
 }
 if(!state.pantryImported){state.pantry=JSON.parse(JSON.stringify(window.MISE_STARTER_PANTRY||[]));state.pantryImported=true;save();}
-if(!state.plan?.length)makePlan();
+if(!state.plan?.length || state.plan.some(p=>!recipes.some(r=>r.id===Number(p.recipe))))makePlan();
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function toast(s){let t=$("#toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800)}
